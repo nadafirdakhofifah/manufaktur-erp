@@ -10,12 +10,15 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('bom_headers', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('bom_headers', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('product_id')->constrained('products');
+        $table->string('version');
+        $table->date('created_date');
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

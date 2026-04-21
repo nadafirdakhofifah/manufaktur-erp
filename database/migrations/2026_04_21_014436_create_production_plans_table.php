@@ -10,12 +10,17 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('production_plans', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('production_plans', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('product_id')->constrained('products');
+        $table->integer('planned_quantity');
+        $table->date('planned_date');
+        $table->enum('status',['draft','approved','released','completed'])->default('draft');
+        $table->text('notes')->nullable();
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.
